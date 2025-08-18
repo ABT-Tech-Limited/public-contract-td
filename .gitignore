@@ -1,0 +1,56 @@
+.idea
+yarn-error.log
+remix-compiler.config.js
+contracts-exposed
+
+# Hardhat files
+cache
+artifacts/*
+
+*.log
+
+# 4bytes mapping
+4bytes.mapping
+
+tmp
+bin
+
+node_modules
+.env
+
+# Hardhat files
+/cache
+/artifacts
+
+# TypeChain files
+/typechain
+/typechain-types
+
+# solidity-coverage files
+/coverage
+/coverage.json
+
+node_modules
+.env
+.vscode
+package-lock.json
+pnpm-lock.yaml
+
+# Hardhat files
+/cache
+/artifacts
+
+# TypeChain files
+/typechain
+/typechain-types
+
+# solidity-coverage files
+/coverage
+/coverage.json
+
+# Hardhat Ignition default folder for deployments against a local node
+ignition/deployments/chain-31337
+ignition/deployments/*
+
+!ignition/deployments/token_sgd_v1-11155111
+!ignition/deployments/token_usd_v1-11155111

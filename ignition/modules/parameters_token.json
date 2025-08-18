@@ -1,0 +1,11 @@
+{
+    "TokenModule": {
+      "name": "GCL Token",
+      "symbol": "GCL",
+      "decimals": 2,
+      "maxSupply": 0,
+      "initialSupply": 0,
+      "owner": "0x03f8a4A2589D4f4828faA4643b0ae19497919F16",
+      "metadata": "GLDB"
+    }
+  }
