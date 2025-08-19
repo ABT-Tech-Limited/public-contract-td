@@ -47,9 +47,9 @@ else
 		exit 1; \
 	fi
 	@echo "$(BYTECODE)" > .tmp.bin
-	@abigen -pkg goContract --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --bin .tmp.bin --out "./contracts.go/$(TYPE_NAME_TO_USE).go"
+	@abigen -pkg contract --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --bin .tmp.bin --out "./contracts.go/$(TYPE_NAME_TO_USE).go"
 endif
-	@abigen -v2 -pkg goContractPack --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --out "./contracts.go/$(TYPE_NAME_TO_USE)Pack.go"
+	@abigen -v2 -pkg contractpack --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --out "./contracts.go/$(TYPE_NAME_TO_USE)Pack.go"
 
 	@# clear .tmp.bin only if it was created
 ifneq ($(ONLYPACK),)
