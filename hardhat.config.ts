@@ -16,11 +16,11 @@ const config: HardhatUserConfig = {
   },
   networks: {
     sepolia: { 
-      accounts: [process.env.WALLET_DEPLOY_PRIVATE_KEY || ""],
+      accounts: [process.env.WALLET_DEPLOY_PRIVATE_KEY || "0x0000000000000000000000000000000000000000000000000000000000000000"],
       url: "https://ethereum-sepolia-rpc.publicnode.com",
     },
     arbitrum: {
-      accounts: [process.env.WALLET_DEPLOY_PRIVATE_KEY || ""],
+      accounts: [process.env.WALLET_DEPLOY_PRIVATE_KEY || "0x0000000000000000000000000000000000000000000000000000000000000000"],
       url: "https://arbitrum-one-rpc.publicnode.com",
     }
   },

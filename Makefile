@@ -12,7 +12,7 @@ compile:
 
 gen-go:
 	@make genGoClean
-	@make genGo FILE=./abi/Token.json
+	@make genGo FILE=./abi/Token.json TypeName=Token123
 
 # /////////////////////////////////////////////////////////////////////////////////////////
 

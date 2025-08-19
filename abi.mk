@@ -26,27 +26,36 @@ genGoClean:
     fi;
 
 # make genGo FILE=./abi/HKGXToken.json
+# make genGo FILE=./abi/HKGXToken.json TypeName=MyCustomToken
+# make genGo FILE=./abi/HKGXToken.json ONLYPACK=1
+# make genGo FILE=./abi/HKGXToken.json ONLYPACK=1 TypeName=MyCustomTokenPack
+
 genGo: check-abigen
 	$(eval INPUT := $(FILE))
 	$(eval FILENAME := $(notdir $(basename $(INPUT))))
-	$(eval BYTECODE := $(call get_bytecode))
-	@if [ -z "$(BYTECODE)" ]; then \
-		echo "$(FILENAME) not found"; \
-		exit 1; \
-	fi
-	@echo "$(BYTECODE)" > .tmp.bin
+
+	$(eval TYPE_NAME_TO_USE := $(if $(TypeName),$(TypeName),$(FILENAME)))
 
 	@# create dir
 	@mkdir -p ./contracts.go
 
 ifneq ($(ONLYPACK),)
 else
-	@abigen -pkg goContract --abi "$(INPUT)" --type "$(FILENAME)" --bin .tmp.bin --out "./contracts.go/$(FILENAME).go"
+	$(eval BYTECODE := $(call get_bytecode))
+	@if [ -z "$(BYTECODE)" ]; then \
+		echo "$(FILENAME) bytecode not found. Please ensure 'get_bytecode' function is properly defined and returns bytecode for $(FILENAME)"; \
+		exit 1; \
+	fi
+	@echo "$(BYTECODE)" > .tmp.bin
+	@abigen -pkg goContract --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --bin .tmp.bin --out "./contracts.go/$(TYPE_NAME_TO_USE).go"
 endif
-	@abigen -v2 -pkg goContractPack --abi "$(INPUT)" --type "$(FILENAME)" --bin .tmp.bin --out "./contracts.go/$(FILENAME)Pack.go"
+	@abigen -v2 -pkg goContractPack --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --out "./contracts.go/$(TYPE_NAME_TO_USE)Pack.go"
 
-	@# clear
+	@# clear .tmp.bin only if it was created
+ifneq ($(ONLYPACK),)
+else
 	@rm -rf .tmp.bin
+endif
 
 
 define EXTRACT_FUNCTIONS
