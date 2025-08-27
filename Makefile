@@ -13,6 +13,8 @@ compile:
 gen-go:
 	@make genGoClean
 	@make genGo FILE=./abi/Token.json TypeName=LaunchpadToken
+	@make genGo FILE=./abi/TokenSubscribe.json TypeName=TokenSubscribe
+	@make genGo FILE=./abi/AccessControl.json ONLYPACK=1 TypeName=AccessControl
 
 # /////////////////////////////////////////////////////////////////////////////////////////
 
@@ -45,6 +47,8 @@ deploy-sgd:
 	--parameters ./ignition/modules/parameters_token_sgd.json \
 	--network $(NETWORK) $(PARAM)
 
+deploy-mocks:
+	 npx hardhat run scripts/deploy_top10_mock_token.ts --network $(NETWORK)
 # npx hardhat ignition deployments
 # > chain-11155111
 # npx hardhat ignition status chain-11155111

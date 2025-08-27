@@ -7,7 +7,7 @@ import "@openzeppelin/contracts/access/Ownable.sol";
 contract AccessControlMock is AccessControl, Ownable {
     AccessControlStorage private _accessControlStorage;
     
-    constructor(address owner) Ownable(owner) {}
+    constructor(address owner) Ownable(owner) EIP712("AccessControlMock", "1") {}
     
     function _isOwner(address account) internal view override returns (bool) {
         return account == owner();
@@ -23,4 +23,20 @@ contract AccessControlMock is AccessControl, Ownable {
     function protectedFunction() public view onlyRole(TEST_ROLE) returns (bool) {
         return true;
     }
+    
+    /**
+     * @dev The used nonce has been used.
+     */
+    error InvalidNonce(uint256 usedNonce);
+
+    mapping(address => mapping(uint256 => bool)) public usedNonces;
+
+    function _useNonce(address owner, uint256 nonce) internal override returns (uint256) {
+        if (usedNonces[owner][nonce]) {
+            revert InvalidNonce(nonce);
+        }
+        usedNonces[owner][nonce] = true;
+        return nonce;
+    }
+
 }

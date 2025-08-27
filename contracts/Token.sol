@@ -230,4 +230,22 @@ contract Token is Multicall, ERC20, ERC20Pausable, ERC20Permit, Ownable, AccessC
     function _getAccessControlStorage() internal view virtual override returns (AccessControlStorage storage) {
         return _accessControlStorage;
     }
+
+    /**
+     * @dev The used nonce has been used.
+     */
+    error InvalidNonce(uint256 usedNonce);
+
+    /// @dev Mapping to track used nonces
+    /// @dev support parallel use of nonces
+    mapping(address => mapping(uint256 => bool)) public nonces;
+
+    function _useNonce(address owner, uint256 nonce) internal override returns (uint256) {
+        if (nonces[owner][nonce]) {
+            revert InvalidNonce(nonce);
+        }
+        nonces[owner][nonce] = true;
+        return nonce;
+    }
+
 }
