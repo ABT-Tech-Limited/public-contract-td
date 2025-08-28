@@ -2,6 +2,7 @@ import { loadFixture } from "@nomicfoundation/hardhat-toolbox/network-helpers";
 import { expect } from "chai";
 import { ethers } from "hardhat";
 import { HardhatEthersSigner } from "@nomicfoundation/hardhat-ethers/signers";
+import { TypedDataEncoder } from "ethers";
 
 describe("AccessControl", function () {
   // 部署测试合约的固定装置
@@ -368,20 +369,19 @@ describe("AccessControl", function () {
       
       const types = {
         RolePermit: [
-          { name: "operationType", type: "uint8" },
-          { name: "role", type: "bytes32" },
+          { name: "operationType", type: "string" },
+          { name: "role", type: "string" },
           { name: "target", type: "address" },
           { name: "deadline", type: "uint256" },
           { name: "nonce", type: "uint256" }
         ]
       };
       
-      const GRANT_OPERATION = await accessControl.GRANT_OPERATION();
       const role = ethers.keccak256(ethers.toUtf8Bytes(roleString));
       
       const value = {
-        operationType: GRANT_OPERATION,
-        role: role,
+        operationType: "GRANT",
+        role: roleString,
         target: user1.address,
         deadline: deadline,
         nonce: nonce
@@ -400,7 +400,7 @@ describe("AccessControl", function () {
       );
       
       // 验证角色已授予
-      expect(await accessControl.hasRole(ethers.keccak256(ethers.toUtf8Bytes(roleString)), user1.address)).to.be.true;
+      expect(await accessControl.hasRole(role, user1.address)).to.be.true;
     });
     
     it("签名授权应该触发RoleGranted事件", async function () {
@@ -419,20 +419,19 @@ describe("AccessControl", function () {
       
       const types = {
         RolePermit: [
-          { name: "operationType", type: "uint8" },
-          { name: "role", type: "bytes32" },
+          { name: "operationType", type: "string" },
+          { name: "role", type: "string" },
           { name: "target", type: "address" },
           { name: "deadline", type: "uint256" },
           { name: "nonce", type: "uint256" }
         ]
       };
       
-      const GRANT_OPERATION = await accessControl.GRANT_OPERATION();
       const role = ethers.keccak256(ethers.toUtf8Bytes(roleString));
       
       const value = {
-        operationType: GRANT_OPERATION,
-        role: role,
+        operationType: "GRANT",
+        role: roleString,
         target: user1.address,
         deadline: deadline,
         nonce: nonce
@@ -470,20 +469,19 @@ describe("AccessControl", function () {
       
       const types = {
         RolePermit: [
-          { name: "operationType", type: "uint8" },
-          { name: "role", type: "bytes32" },
+          { name: "operationType", type: "string" },
+          { name: "role", type: "string" },
           { name: "target", type: "address" },
           { name: "deadline", type: "uint256" },
           { name: "nonce", type: "uint256" }
         ]
       };
       
-      const GRANT_OPERATION = await accessControl.GRANT_OPERATION();
       const role = ethers.keccak256(ethers.toUtf8Bytes(roleString));
       
       const value = {
-        operationType: GRANT_OPERATION,
-        role: role,
+        operationType: "GRANT",
+        role: roleString,
         target: user1.address,
         deadline: deadline,
         nonce: nonce
@@ -520,20 +518,19 @@ describe("AccessControl", function () {
       
       const types = {
         RolePermit: [
-          { name: "operationType", type: "uint8" },
-          { name: "role", type: "bytes32" },
+          { name: "operationType", type: "string" },
+          { name: "role", type: "string" },
           { name: "target", type: "address" },
           { name: "deadline", type: "uint256" },
           { name: "nonce", type: "uint256" }
         ]
       };
       
-      const GRANT_OPERATION = await accessControl.GRANT_OPERATION();
       const role = ethers.keccak256(ethers.toUtf8Bytes(roleString));
       
       const value = {
-        operationType: GRANT_OPERATION,
-        role: role,
+        operationType: "GRANT",
+        role: roleString,
         target: user1.address,
         deadline: deadline,
         nonce: nonce
@@ -569,20 +566,19 @@ describe("AccessControl", function () {
       
       const types = {
         RolePermit: [
-          { name: "operationType", type: "uint8" },
-          { name: "role", type: "bytes32" },
+          { name: "operationType", type: "string" },
+          { name: "role", type: "string" },
           { name: "target", type: "address" },
           { name: "deadline", type: "uint256" },
           { name: "nonce", type: "uint256" }
         ]
       };
       
-      const GRANT_OPERATION = await accessControl.GRANT_OPERATION();
       const role = ethers.keccak256(ethers.toUtf8Bytes(roleString));
       
       const value = {
-        operationType: GRANT_OPERATION,
-        role: role,
+        operationType: "GRANT",
+        role: roleString,
         target: user1.address,
         deadline: deadline,
         nonce: nonce
@@ -622,20 +618,19 @@ describe("AccessControl", function () {
       
       const types = {
         RolePermit: [
-          { name: "operationType", type: "uint8" },
-          { name: "role", type: "bytes32" },
+          { name: "operationType", type: "string" },
+          { name: "role", type: "string" },
           { name: "target", type: "address" },
           { name: "deadline", type: "uint256" },
           { name: "nonce", type: "uint256" }
         ]
       };
       
-      const GRANT_OPERATION = await accessControl.GRANT_OPERATION();
       const role = ethers.keccak256(ethers.toUtf8Bytes(roleString));
       
       const value = {
-        operationType: GRANT_OPERATION,
-        role: role,
+        operationType: "GRANT",
+        role: roleString,
         target: user1.address,
         deadline: deadline,
         nonce: nonce
@@ -683,20 +678,19 @@ describe("AccessControl", function () {
       
       const types = {
         RolePermit: [
-          { name: "operationType", type: "uint8" },
-          { name: "role", type: "bytes32" },
+          { name: "operationType", type: "string" },
+          { name: "role", type: "string" },
           { name: "target", type: "address" },
           { name: "deadline", type: "uint256" },
           { name: "nonce", type: "uint256" }
         ]
       };
       
-      const GRANT_OPERATION = await accessControl.GRANT_OPERATION();
       const role = ethers.keccak256(ethers.toUtf8Bytes(roleString));
       
       const value = {
-        operationType: GRANT_OPERATION,
-        role: role,
+        operationType: "GRANT",
+        role: roleString,
         target: user1.address,
         deadline: deadline,
         nonce: nonce
@@ -741,19 +735,18 @@ describe("AccessControl", function () {
       
       const types = {
         RolePermit: [
-          { name: "operationType", type: "uint8" },
-          { name: "role", type: "bytes32" },
+          { name: "operationType", type: "string" },
+          { name: "role", type: "string" },
           { name: "target", type: "address" },
           { name: "deadline", type: "uint256" },
           { name: "nonce", type: "uint256" }
         ]
       };
       
-      const REVOKE_OPERATION = await accessControl.REVOKE_OPERATION();
       
       const value = {
-        operationType: REVOKE_OPERATION,
-        role: role,
+        operationType: "REVOKE",
+        role: roleString,
         target: user1.address,
         deadline: deadline,
         nonce: nonce
@@ -796,19 +789,18 @@ describe("AccessControl", function () {
       
       const types = {
         RolePermit: [
-          { name: "operationType", type: "uint8" },
-          { name: "role", type: "bytes32" },
+          { name: "operationType", type: "string" },
+          { name: "role", type: "string" },
           { name: "target", type: "address" },
           { name: "deadline", type: "uint256" },
           { name: "nonce", type: "uint256" }
         ]
       };
       
-      const REVOKE_OPERATION = await accessControl.REVOKE_OPERATION();
       
       const value = {
-        operationType: REVOKE_OPERATION,
-        role: role,
+        operationType: "REVOKE",
+        role: roleString,
         target: user1.address,
         deadline: deadline,
         nonce: nonce
@@ -851,19 +843,18 @@ describe("AccessControl", function () {
       
       const types = {
         RolePermit: [
-          { name: "operationType", type: "uint8" },
-          { name: "role", type: "bytes32" },
+          { name: "operationType", type: "string" },
+          { name: "role", type: "string" },
           { name: "target", type: "address" },
           { name: "deadline", type: "uint256" },
           { name: "nonce", type: "uint256" }
         ]
       };
       
-      const REVOKE_OPERATION = await accessControl.REVOKE_OPERATION();
       
       const value = {
-        operationType: REVOKE_OPERATION,
-        role: role,
+        operationType: "REVOKE",
+        role: roleString,
         target: user1.address,
         deadline: deadline,
         nonce: nonce
@@ -905,19 +896,18 @@ describe("AccessControl", function () {
       
       const types = {
         RolePermit: [
-          { name: "operationType", type: "uint8" },
-          { name: "role", type: "bytes32" },
+          { name: "operationType", type: "string" },
+          { name: "role", type: "string" },
           { name: "target", type: "address" },
           { name: "deadline", type: "uint256" },
           { name: "nonce", type: "uint256" }
         ]
       };
       
-      const REVOKE_OPERATION = await accessControl.REVOKE_OPERATION();
       
       const value = {
-        operationType: REVOKE_OPERATION,
-        role: role,
+        operationType: "REVOKE",
+        role: roleString,
         target: user1.address,
         deadline: deadline,
         nonce: nonce
@@ -958,19 +948,18 @@ describe("AccessControl", function () {
       
       const types = {
         RolePermit: [
-          { name: "operationType", type: "uint8" },
-          { name: "role", type: "bytes32" },
+          { name: "operationType", type: "string" },
+          { name: "role", type: "string" },
           { name: "target", type: "address" },
           { name: "deadline", type: "uint256" },
           { name: "nonce", type: "uint256" }
         ]
       };
       
-      const REVOKE_OPERATION = await accessControl.REVOKE_OPERATION();
       
       const value = {
-        operationType: REVOKE_OPERATION,
-        role: role,
+        operationType: "REVOKE",
+        role: roleString,
         target: user1.address,
         deadline: deadline,
         nonce: nonce
@@ -1014,22 +1003,21 @@ describe("AccessControl", function () {
       
       const types = {
         RolePermit: [
-          { name: "operationType", type: "uint8" },
-          { name: "role", type: "bytes32" },
+          { name: "operationType", type: "string" },
+          { name: "role", type: "string" },
           { name: "target", type: "address" },
           { name: "deadline", type: "uint256" },
           { name: "nonce", type: "uint256" }
         ]
       };
       
-      const GRANT_OPERATION = await accessControl.GRANT_OPERATION();
       const role1 = ethers.keccak256(ethers.toUtf8Bytes(roleString1));
       const role2 = ethers.keccak256(ethers.toUtf8Bytes(roleString2));
       
       // 第一个签名
       const value1 = {
-        operationType: GRANT_OPERATION,
-        role: role1,
+        operationType: "GRANT",
+        role: roleString1,
         target: user1.address,
         deadline: deadline,
         nonce: nonce1
@@ -1038,8 +1026,8 @@ describe("AccessControl", function () {
       
       // 第二个签名
       const value2 = {
-        operationType: GRANT_OPERATION,
-        role: role2,
+        operationType: "GRANT",
+        role: roleString2,
         target: user2.address,
         deadline: deadline,
         nonce: nonce2
@@ -1089,21 +1077,20 @@ describe("AccessControl", function () {
       
       const types = {
         RolePermit: [
-          { name: "operationType", type: "uint8" },
-          { name: "role", type: "bytes32" },
+          { name: "operationType", type: "string" },
+          { name: "role", type: "string" },
           { name: "target", type: "address" },
           { name: "deadline", type: "uint256" },
           { name: "nonce", type: "uint256" }
         ]
       };
       
-      const GRANT_OPERATION = await accessControl.GRANT_OPERATION();
       const role = ethers.keccak256(ethers.toUtf8Bytes(roleString));
       
       // owner的签名
       const value1 = {
-        operationType: GRANT_OPERATION,
-        role: role,
+        operationType: "GRANT",
+        role: roleString,
         target: user1.address,
         deadline: deadline,
         nonce: samNonce
@@ -1112,8 +1099,8 @@ describe("AccessControl", function () {
       
       // admin的签名，使用相同的nonce
       const value2 = {
-        operationType: GRANT_OPERATION,
-        role: role,
+        operationType: "GRANT",
+        role: roleString,
         target: user2.address,
         deadline: deadline,
         nonce: samNonce
@@ -1161,25 +1148,38 @@ describe("AccessControl", function () {
       
       const types = {
         RolePermit: [
-          { name: "operationType", type: "uint8" },
-          { name: "role", type: "bytes32" },
+          { name: "operationType", type: "string" },
+          { name: "role", type: "string" },
           { name: "target", type: "address" },
           { name: "deadline", type: "uint256" },
           { name: "nonce", type: "uint256" }
         ]
       };
       
-      const GRANT_OPERATION = await accessControl.GRANT_OPERATION();
       
       const value = {
-        operationType: GRANT_OPERATION,
-        role: expectedRole,
+        operationType: "GRANT",
+        role: roleString,
         target: user1.address,
         deadline: deadline,
         nonce: nonce
       };
       
       const signature = await owner.signTypedData(domain, types, value);
+      console.log("domain", domain)
+      console.log("types", types)
+      console.log("value", value)
+      const payload = JSON.stringify(
+        TypedDataEncoder.getPayload(domain, types, value),
+        (_k, v) => {
+          if (typeof v === "bigint") {
+            return v.toString();
+          }
+
+          return v;
+        }
+      )
+      console.log("payload", payload)
       
       await accessControl.grantRoleBySignature(
         roleString,

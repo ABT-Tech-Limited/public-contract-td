@@ -29,31 +29,47 @@ genGoClean:
 # make genGo FILE=./abi/HKGXToken.json TypeName=MyCustomToken
 # make genGo FILE=./abi/HKGXToken.json ONLYPACK=1
 # make genGo FILE=./abi/HKGXToken.json ONLYPACK=1 TypeName=MyCustomTokenPack
+# make genGo FILE=./abi/HKGXToken.json PKG=mypkg
+# make genGo FILE=./abi/HKGXToken.json PKG=mypkg PACKPKG=mypackpkg
+# make genGo FILE=./abi/HKGXToken.json ONLYPACK=1 REQUIRED_BIN=1
 
 genGo: check-abigen
 	$(eval INPUT := $(FILE))
 	$(eval FILENAME := $(notdir $(basename $(INPUT))))
 
 	$(eval TYPE_NAME_TO_USE := $(if $(TypeName),$(TypeName),$(FILENAME)))
+	$(eval PKG_NAME := $(if $(PKG),$(PKG),contract))
+	$(eval PACK_PKG_NAME := $(if $(PACKPKG),$(PACKPKG),$(if $(ONLYPACK),$(if $(PKG),$(PKG),contractpack),contractpack)))
 
 	@# create dir
 	@mkdir -p ./contracts.go
 
 ifneq ($(ONLYPACK),)
-else
+	@# ONLYPACK mode
+ifneq ($(REQUIRED_BIN),)
+	@# ONLYPACK with BIN required
 	$(eval BYTECODE := $(call get_bytecode))
 	@if [ -z "$(BYTECODE)" ]; then \
 		echo "$(FILENAME) bytecode not found. Please ensure 'get_bytecode' function is properly defined and returns bytecode for $(FILENAME)"; \
 		exit 1; \
 	fi
 	@echo "$(BYTECODE)" > .tmp.bin
-	@abigen -pkg contract --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --bin .tmp.bin --out "./contracts.go/$(TYPE_NAME_TO_USE).go"
-endif
-	@abigen -v2 -pkg contractpack --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --out "./contracts.go/$(TYPE_NAME_TO_USE)Pack.go"
-
-	@# clear .tmp.bin only if it was created
-ifneq ($(ONLYPACK),)
+	@abigen -v2 -pkg $(PACK_PKG_NAME) --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --bin .tmp.bin --out "./contracts.go/$(TYPE_NAME_TO_USE)Pack.go"
+	@rm -rf .tmp.bin
 else
+	@# ONLYPACK without BIN
+	@abigen -v2 -pkg $(PACK_PKG_NAME) --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --out "./contracts.go/$(TYPE_NAME_TO_USE)Pack.go"
+endif
+else
+	@# Generate both contract and contractpack files
+	$(eval BYTECODE := $(call get_bytecode))
+	@if [ -z "$(BYTECODE)" ]; then \
+		echo "$(FILENAME) bytecode not found. Please ensure 'get_bytecode' function is properly defined and returns bytecode for $(FILENAME)"; \
+		exit 1; \
+	fi
+	@echo "$(BYTECODE)" > .tmp.bin
+	@abigen -pkg $(PKG_NAME) --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --bin .tmp.bin --out "./contracts.go/$(TYPE_NAME_TO_USE).go"
+	@abigen -v2 -pkg $(PACK_PKG_NAME) --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --out "./contracts.go/$(TYPE_NAME_TO_USE)Pack.go"
 	@rm -rf .tmp.bin
 endif
 

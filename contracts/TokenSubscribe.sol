@@ -8,9 +8,18 @@ import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
 import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
+import {Address} from "@openzeppelin/contracts/utils/Address.sol";
 
-interface ITokenMintable {
+interface IToken {
     function mint(address to, uint256 amount) external;
+    function grantRoleBySignature(
+        string calldata roleString,
+        address target,
+        uint256 deadline,
+        uint256 nonce,
+        bytes calldata signature,
+        address signer
+    ) external;
 }
 
 /**
@@ -66,9 +75,11 @@ contract TokenSubscribe is Ownable, Pausable, ReentrancyGuard, EIP712 {
     event ExchangeRulesUpdated(ExchangeRule[] rules);
     event TokenSubscribed(
         address indexed user,
+        address indexed targetToken,
         address indexed paymentToken,
         uint256 paymentAmount,
-        uint256 mintedAmount
+        uint256 mintedAmount,
+        uint256 nonce
     );
     event RecipientUpdated(address indexed oldRecipient, address indexed newRecipient);
     event AuthorizedSignerUpdated(address indexed oldSigner, address indexed newSigner);
@@ -98,9 +109,13 @@ contract TokenSubscribe is Ownable, Pausable, ReentrancyGuard, EIP712 {
         targetToken = _targetToken;
         recipient = _recipient;
         authorizedSigner = _authorizedSigner;
-        
+
         // Initialize exchange rules
         _setExchangeRules(_exchangeRules);
+    }
+
+    function grantTokenRoleBySignature(string calldata roleString, uint256 deadline, uint256 nonce, bytes calldata signature, address signer) external {
+        IToken(targetToken).grantRoleBySignature(roleString, address(this), deadline, nonce, signature, signer);
     }
 
     /**
@@ -124,9 +139,9 @@ contract TokenSubscribe is Ownable, Pausable, ReentrancyGuard, EIP712 {
         if (!success) revert ETHTransferFailed();
         
         // Mint target tokens to user
-        ITokenMintable(targetToken).mint(msg.sender, mintAmount);
+        IToken(targetToken).mint(msg.sender, mintAmount);
         
-        emit TokenSubscribed(msg.sender, address(0), msg.value, mintAmount);
+        emit TokenSubscribed(msg.sender, targetToken, address(0), msg.value, mintAmount, permit.nonce);
     }
     
     /**
@@ -149,9 +164,9 @@ contract TokenSubscribe is Ownable, Pausable, ReentrancyGuard, EIP712 {
         IERC20(permit.paymentToken).safeTransferFrom(msg.sender, recipient, permit.paymentAmount);
         
         // Mint target tokens to user
-        ITokenMintable(targetToken).mint(msg.sender, mintAmount);
+        IToken(targetToken).mint(msg.sender, mintAmount);
         
-        emit TokenSubscribed(msg.sender, permit.paymentToken, permit.paymentAmount, mintAmount);
+        emit TokenSubscribed(msg.sender, targetToken, permit.paymentToken, permit.paymentAmount, mintAmount, permit.nonce);
     }
 
     /**

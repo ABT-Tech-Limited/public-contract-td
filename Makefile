@@ -13,8 +13,8 @@ compile:
 gen-go:
 	@make genGoClean
 	@make genGo FILE=./abi/Token.json TypeName=LaunchpadToken
-	@make genGo FILE=./abi/TokenSubscribe.json TypeName=TokenSubscribe
-	@make genGo FILE=./abi/AccessControl.json ONLYPACK=1 TypeName=AccessControl
+	@make genGo FILE=./abi/TokenSubscribe.json PKG=subscribepack ONLYPACK=1 REQUIRED_BIN=1 TypeName=TokenSubscribe
+	@make genGo FILE=./abi/AccessControl.json PKG=accesspack ONLYPACK=1 TypeName=AccessControl
 
 # /////////////////////////////////////////////////////////////////////////////////////////
 

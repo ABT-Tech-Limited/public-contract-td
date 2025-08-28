@@ -13,14 +13,13 @@ abstract contract AccessControl is Context, EIP712 {
 
     // EIP712 type hash for role operations
     bytes32 private constant ROLE_PERMIT_TYPEHASH =
-        keccak256("RolePermit(uint8 operationType,bytes32 role,address target,uint256 deadline,uint256 nonce)");
+        keccak256("RolePermit(string operationType,string role,address target,uint256 deadline,uint256 nonce)");
 
     /// @dev the role that can manage the access control
     bytes32 public constant MANAGE_ROLE = keccak256("MANAGE_ROLE");
 
-    /// @dev Operation types for role permits
-    uint8 public constant GRANT_OPERATION = 0;
-    uint8 public constant REVOKE_OPERATION = 1;
+    bytes32 public constant GRANT_OPERATION = keccak256("GRANT");
+    bytes32 public constant REVOKE_OPERATION = keccak256("REVOKE");
 
     /**
      * @dev Role grant event
@@ -115,14 +114,15 @@ abstract contract AccessControl is Context, EIP712 {
      * @notice The signature must be from an account with MANAGE_ROLE
      */
     function grantRoleBySignature(
-        string memory roleString,
+        string calldata roleString,
         address target,
         uint256 deadline,
         uint256 nonce,
-        bytes memory signature,
+        bytes calldata signature,
         address signer
     ) public virtual {
-        bytes32 role = _validateRoleSignature(GRANT_OPERATION, roleString, target, deadline, nonce, signature, signer);
+        bytes32 role = keccak256(bytes(roleString));
+        _validateRoleSignature(GRANT_OPERATION, role, target, deadline, nonce, signature, signer);
         _grantRole(role, target, signer);
     }
 
@@ -136,31 +136,31 @@ abstract contract AccessControl is Context, EIP712 {
      * @notice The signature must be from an account with MANAGE_ROLE
      */
     function revokeRoleBySignature(
-        string memory roleString,
+        string calldata roleString,
         address target,
         uint256 deadline,
         uint256 nonce,
-        bytes memory signature,
+        bytes calldata signature,
         address signer
     ) public virtual {
-        bytes32 role = _validateRoleSignature(REVOKE_OPERATION, roleString, target, deadline, nonce, signature, signer);
+        bytes32 role = keccak256(bytes(roleString));
+        _validateRoleSignature(REVOKE_OPERATION, role, target, deadline, nonce, signature, signer);
         _revokeRole(role, target, signer);
     }
 
     function _validateRoleSignature(
-        uint8 operationType,
-        string memory roleString,
+        bytes32 operationType,
+        bytes32 role,
         address target,
         uint256 deadline,
         uint256 nonce,
         bytes memory signature,
         address signer
-    ) private returns (bytes32 role) {
+    ) private {
         if (block.timestamp > deadline) {
             revert ExpiredDeadline();
         }
 
-        role = keccak256(bytes(roleString));
         bytes32 structHash =
             keccak256(abi.encode(ROLE_PERMIT_TYPEHASH, operationType, role, target, deadline, _useNonce(signer, nonce)));
 
