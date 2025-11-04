@@ -43,6 +43,7 @@ genGo: check-abigen
 
 	@# create dir
 	@mkdir -p ./contracts.go
+	@curl -s -o ./scripts/enhance.py https://raw.githubusercontent.com/donutnomad/eths/main/scripts/enhance.py
 
 ifneq ($(ONLYPACK),)
 	@# ONLYPACK mode
@@ -54,11 +55,13 @@ ifneq ($(REQUIRED_BIN),)
 		exit 1; \
 	fi
 	@echo "$(BYTECODE)" > .tmp.bin
-	@abigen -v2 -pkg $(PACK_PKG_NAME) --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --bin .tmp.bin --out "./contracts.go/$(TYPE_NAME_TO_USE)Pack.go"
+	@abigen -v2 -pkg $(PACK_PKG_NAME) --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --bin .tmp.bin --alias eip712Domain="$(TYPE_NAME_TO_USE)Eip712Domain" --out "./contracts.go/$(TYPE_NAME_TO_USE)Pack.go"
+	python3 ./scripts/enhance.py "./contracts.go/$(TYPE_NAME_TO_USE)Pack.go"
 	@rm -rf .tmp.bin
 else
 	@# ONLYPACK without BIN
-	@abigen -v2 -pkg $(PACK_PKG_NAME) --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --out "./contracts.go/$(TYPE_NAME_TO_USE)Pack.go"
+	@abigen -v2 -pkg $(PACK_PKG_NAME) --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --alias eip712Domain="$(TYPE_NAME_TO_USE)Eip712Domain" --out "./contracts.go/$(TYPE_NAME_TO_USE)Pack.go"
+	python3 ./scripts/enhance.py "./contracts.go/$(TYPE_NAME_TO_USE)Pack.go"
 endif
 else
 	@# Generate both contract and contractpack files
@@ -68,10 +71,13 @@ else
 		exit 1; \
 	fi
 	@echo "$(BYTECODE)" > .tmp.bin
-	@abigen -pkg $(PKG_NAME) --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --bin .tmp.bin --out "./contracts.go/$(TYPE_NAME_TO_USE).go"
-	@abigen -v2 -pkg $(PACK_PKG_NAME) --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --out "./contracts.go/$(TYPE_NAME_TO_USE)Pack.go"
+	@abigen -pkg $(PKG_NAME) --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --bin .tmp.bin --alias eip712Domain="$(TYPE_NAME_TO_USE)Eip712Domain" --out "./contracts.go/$(TYPE_NAME_TO_USE).go"
+	@abigen -v2 -pkg $(PACK_PKG_NAME) --abi "$(INPUT)" --type "$(TYPE_NAME_TO_USE)" --alias eip712Domain="$(TYPE_NAME_TO_USE)Eip712Domain" --out "./contracts.go/$(TYPE_NAME_TO_USE)Pack.go"
+	python3 ./scripts/enhance.py "./contracts.go/$(TYPE_NAME_TO_USE)Pack.go"
 	@rm -rf .tmp.bin
 endif
+	@rm ./scripts/enhance.py
+
 
 
 define EXTRACT_FUNCTIONS
@@ -87,14 +93,17 @@ jq -r --arg type "$(1)" '                                  \
   select(.type == $$type) |                                \
   .name + "(" + (.inputs | map(type_to_str) | join(",")) + ")"'
 endef
-
 process-abi: $(wildcard abi/*.json)
 	@make check-jq
 	@> .tmp_sigs.txt
 	@for file in $^; do \
 		$(call EXTRACT_FUNCTIONS,$$TYPE) "$$file" | \
 		while read -r func_sig; do \
-			echo "$$(cast sig "$$func_sig") $$func_sig $$(basename "$$file")"; \
+			if [ "$$TYPE" = "event" ]; then \
+				echo "$$(cast sig-event "$$func_sig") $$func_sig $$(basename "$$file")"; \
+			else \
+				echo "$$(cast sig "$$func_sig") $$func_sig $$(basename "$$file")"; \
+			fi; \
 		done >> .tmp_sigs.txt; \
 	done
 
@@ -117,7 +126,11 @@ process-abi2: $(wildcard abi/*.json)
 	@for file in $^; do \
 		$(call EXTRACT_FUNCTIONS,$$TYPE) "$$file" | \
 		while read -r func_sig; do \
-			echo "$$(cast sig "$$func_sig") $$func_sig $$(basename "$$file")"; \
+			if [ "$$TYPE" = "event" ]; then \
+				echo "$$(cast sig-event "$$func_sig") $$func_sig $$(basename "$$file")"; \
+			else \
+				echo "$$(cast sig "$$func_sig") $$func_sig $$(basename "$$file")"; \
+			fi; \
 		done >> .tmp_sigs.txt; \
 	done
 
