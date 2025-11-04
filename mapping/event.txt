@@ -1,0 +1,14 @@
+0x2a3de20682fb291f444b5c1469d7e0950c558ce3dadf97163687873e29bcf4ae: AccountFrozen(address,address): Token.json
+0xe19c610e04dba2019efcfb0f9455fad3af646853bb02abad2a452db1fd47c327: AccountUnfrozen(address,address): Token.json
+0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925: Approval(address,address,uint256): BaseERC20.json, ERC20.json, ERC20Pausable.json, ERC20Permit.json, IERC1363.json, IERC20.json, IERC20Metadata.json, Token.json
+0x1335ab7378815b8b72bf5a5620a6db4ea69e58ce5d5985bfe37df326b8f4279b: AuthorizedSignerUpdated(address,address): TokenSubscribe.json
+0x0a6387c9ea3628b88a633bb4f3b151770f70085117a15f9bf3787cda53f13d31: EIP712DomainChanged(): AccessControl.json, AccessControlMock.json, EIP712.json, ERC20Permit.json, IERC5267.json, Token.json, TokenSubscribe.json
+0x12205d3e9f183e988dfc5fca646e16bdb4e9cc4ba1e6252ac1507581a0e9ab59: ExchangeRulesUpdated(tuple[]): TokenSubscribe.json
+0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0: OwnershipTransferred(address,address): AccessControlMock.json, Ownable.json, Token.json, TokenSubscribe.json
+0x62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258: Paused(address): ERC20Pausable.json, Pausable.json, Token.json, TokenSubscribe.json
+0x62e69886a5df0ba8ffcacbfc1388754e7abd9bde24b036354c561f1acd4e4593: RecipientUpdated(address,address): TokenSubscribe.json
+0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d: RoleGranted(bytes32,address,address): AccessControl.json, AccessControlMock.json, Token.json
+0xf6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b: RoleRevoked(bytes32,address,address): AccessControl.json, AccessControlMock.json, Token.json
+0x83d170bab9ee5de030de8abdbf5fc581ddfd4198aaeb540bba71c5ea26242b9c: TokenSubscribed(address,address,address,uint256,uint256,uint256): TokenSubscribe.json
+0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef: Transfer(address,address,uint256): BaseERC20.json, ERC20.json, ERC20Pausable.json, ERC20Permit.json, IERC1363.json, IERC20.json, IERC20Metadata.json, Token.json
+0x5db9ee0a495bf2e6ff9c91a7834c1ba4fdd244a5e8aa4e537bd38aeae4b073aa: Unpaused(address): ERC20Pausable.json, Pausable.json, Token.json, TokenSubscribe.json
