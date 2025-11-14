@@ -280,7 +280,7 @@ describe("TokenSubscribe", function () {
         tokenSubscribe.connect(user1).subscribeWithETH(permit, signature, { value: paymentAmount })
       )
         .to.emit(tokenSubscribe, "TokenSubscribed")
-        .withArgs(user1.address, ethers.ZeroAddress, paymentAmount, expectedMintAmount);
+        .withArgs(user1.address, await targetToken.getAddress(), ethers.ZeroAddress, paymentAmount, expectedMintAmount, permit.nonce);
 
       // Check balances
       const finalRecipientBalance = await ethers.provider.getBalance(recipient.address);
@@ -386,7 +386,7 @@ describe("TokenSubscribe", function () {
         tokenSubscribe.connect(user1).subscribeWithToken(permit, signature)
       )
         .to.emit(tokenSubscribe, "TokenSubscribed")
-        .withArgs(user1.address, await paymentToken.getAddress(), paymentAmount, expectedMintAmount);
+        .withArgs(user1.address, await targetToken.getAddress(), await paymentToken.getAddress(), paymentAmount, expectedMintAmount, permit.nonce);
 
       // Check balances
       const finalRecipientBalance = await paymentToken.balanceOf(recipient.address);

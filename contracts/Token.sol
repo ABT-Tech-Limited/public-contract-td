@@ -20,6 +20,7 @@ contract Token is Multicall, ERC20, ERC20Pausable, ERC20Permit, Ownable, AccessC
 
     // zero for unlimited supply
     uint256 private immutable _cap;
+    uint256 private constant MAX_BATCH_SIZE = 100;
 
     /**
      * @dev Total supply cap has been exceeded.
@@ -39,21 +40,27 @@ contract Token is Multicall, ERC20, ERC20Pausable, ERC20Permit, Ownable, AccessC
      * @param account The address of the frozen account.
      * @param freezer The address that froze the account.
      */
-    event AccountFrozen(address indexed account, address indexed freezer);
+    event AccountFrozen(address indexed freezer, address[] account);
 
     /**
      * @dev Emitted when an account is unfrozen.
      * @param account The address of the unfrozen account.
      * @param unfreezer The address that unfroze the account.
      */
-    event AccountUnfrozen(address indexed account, address indexed unfreezer);
+    event AccountUnfrozen(address indexed unfreezer, address[] account);
+
+    /**
+     * @dev Emitted when metadata is updated.
+     * @param metadata The new metadata value.
+     */
+    event Metadata(string metadata);
 
     /**
      * @dev Emitted when an operation is attempted on a frozen account.
      * @param account The address of the frozen account.
      */
     error ERC20FrozenAccount(address account);
-
+    error ExceedsMaximum(uint256 provided, uint256 maxAllowed);
     error InvalidDecimals(uint8 decimals);
     error InvalidRecipientAndAmount();
 
@@ -92,6 +99,7 @@ contract Token is Multicall, ERC20, ERC20Pausable, ERC20Permit, Ownable, AccessC
 
     function setMetadata(string calldata metadata_) public onlyOwner {
         _metadata = metadata_;
+        emit Metadata(metadata_);
     }
 
     function decimals() public view virtual override returns (uint8) {
@@ -127,20 +135,41 @@ contract Token is Multicall, ERC20, ERC20Pausable, ERC20Permit, Ownable, AccessC
 
     /**
      * @dev Freezes an account, preventing transfers from it.
-     * @param account The address of the account to freeze.
+     * @param addresses The addresses of the account to freeze.
      */
-    function freezeAccount(address account) public virtual onlyOwner whenNotPaused {
-        _frozenAccounts[account] = true;
-        emit AccountFrozen(account, _msgSender());
+    function freezeAccount(address[] calldata addresses) public virtual onlyOwner whenNotPaused {
+        uint256 len = addresses.length;
+        if (len > MAX_BATCH_SIZE) {
+            revert ExceedsMaximum(len, MAX_BATCH_SIZE);
+        }
+
+        for (uint256 i = 0; i < len;) {
+            _frozenAccounts[addresses[i]] = true;
+            unchecked {
+                i++;
+            }
+        }
+
+        emit AccountFrozen(_msgSender(), addresses);
     }
 
     /**
      * @dev Unfreezes an account, allowing transfers from it.
-     * @param account The address of the account to unfreeze.
+     * @param addresses The addresses of the account to unfreeze.
      */
-    function unfreezeAccount(address account) public virtual onlyOwner whenNotPaused {
-        _frozenAccounts[account] = false;
-        emit AccountUnfrozen(account, _msgSender());
+    function unfreezeAccount(address[] calldata addresses) public virtual onlyOwner whenNotPaused {
+        uint256 len = addresses.length;
+        if (len > MAX_BATCH_SIZE) {
+            revert ExceedsMaximum(len, MAX_BATCH_SIZE);
+        }
+
+        for (uint256 i = 0; i < len;) {
+            _frozenAccounts[addresses[i]] = false;
+            unchecked {
+                i++;
+            }
+        }
+        emit AccountUnfrozen(_msgSender(), addresses);
     }
 
     /**

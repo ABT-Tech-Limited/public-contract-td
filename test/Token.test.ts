@@ -217,7 +217,7 @@ describe("Token", function () {
       await token.grantRole(MINT_ROLE, owner.address);
       
       // 冻结user1账户
-      await token.freezeAccount(user1.address);
+      await token.freezeAccount([user1.address]);
       
       const amount = ethers.parseUnits("1000", 18);
       await expect(
@@ -360,34 +360,34 @@ describe("Token", function () {
       const { token, owner, user1 } = await loadFixture(deployTokenFixture);
       
       // 冻结账户
-      await token.freezeAccount(user1.address);
+      await token.freezeAccount([user1.address]);
       expect(await token.isFrozen(user1.address)).to.be.true;
-      
+
       // 验证事件
-      await expect(token.freezeAccount(user1.address))
+      await expect(token.freezeAccount([user1.address]))
         .to.emit(token, "AccountFrozen")
-        .withArgs(user1.address, owner.address);
+        .withArgs(owner.address, [user1.address]);
       
       // 解冻账户
-      await token.unfreezeAccount(user1.address);
+      await token.unfreezeAccount([user1.address]);
       expect(await token.isFrozen(user1.address)).to.be.false;
-      
+
       // 验证事件
-      await expect(token.unfreezeAccount(user1.address))
+      await expect(token.unfreezeAccount([user1.address]))
         .to.emit(token, "AccountUnfrozen")
-        .withArgs(user1.address, owner.address);
+        .withArgs(owner.address, [user1.address]);
     });
 
     it("非所有者不能冻结或解冻账户", async function () {
       const { token, user1, user2 } = await loadFixture(deployTokenFixture);
       
       await expect(
-        token.connect(user1).freezeAccount(user2.address)
+        token.connect(user1).freezeAccount([user2.address])
       ).to.be.revertedWithCustomError(token, "OwnableUnauthorizedAccount")
         .withArgs(user1.address);
-      
+
       await expect(
-        token.connect(user1).unfreezeAccount(user2.address)
+        token.connect(user1).unfreezeAccount([user2.address])
       ).to.be.revertedWithCustomError(token, "OwnableUnauthorizedAccount")
         .withArgs(user1.address);
     });
@@ -397,9 +397,9 @@ describe("Token", function () {
       
       // 先转账给user1
       await token.transfer(user1.address, ethers.parseUnits("1000", 18));
-      
+
       // 冻结user1
-      await token.freezeAccount(user1.address);
+      await token.freezeAccount([user1.address]);
       
       // user1尝试转账应该失败
       await expect(
@@ -412,8 +412,8 @@ describe("Token", function () {
       const { token, owner, user1 } = await loadFixture(deployTokenFixture);
       
       // 冻结user1
-      await token.freezeAccount(user1.address);
-      
+      await token.freezeAccount([user1.address]);
+
       // 向冻结账户转账应该失败
       await expect(
         token.transfer(user1.address, ethers.parseUnits("100", 18))
@@ -427,9 +427,9 @@ describe("Token", function () {
       // 先转账给user1
       const amount = ethers.parseUnits("1000", 18);
       await token.transfer(user1.address, amount);
-      
+
       // 冻结user1
-      await token.freezeAccount(user1.address);
+      await token.freezeAccount([user1.address]);
       
       // 所有者强制从冻结账户转移代币
       const transferAmount = ethers.parseUnits("500", 18);
@@ -444,9 +444,9 @@ describe("Token", function () {
       
       // 先转账给user1
       await token.transfer(user1.address, ethers.parseUnits("1000", 18));
-      
+
       // 冻结user2
-      await token.freezeAccount(user2.address);
+      await token.freezeAccount([user2.address]);
       
       // 所有者尝试强制转移到冻结账户应该失败
       await expect(
@@ -459,13 +459,13 @@ describe("Token", function () {
       const { token, user1 } = await loadFixture(deployTokenFixture);
       
       await token.pause();
-      
+
       await expect(
-        token.freezeAccount(user1.address)
+        token.freezeAccount([user1.address])
       ).to.be.revertedWithCustomError(token, "EnforcedPause");
-      
+
       await expect(
-        token.unfreezeAccount(user1.address)
+        token.unfreezeAccount([user1.address])
       ).to.be.revertedWithCustomError(token, "EnforcedPause");
     });
   });
@@ -516,8 +516,8 @@ describe("Token", function () {
       const { token, user1, user2 } = await loadFixture(deployTokenFixture);
       
       // 冻结user2
-      await token.freezeAccount(user2.address);
-      
+      await token.freezeAccount([user2.address]);
+
       const recipients = [user1.address, user2.address];
       const amounts = [ethers.parseUnits("100", 18), ethers.parseUnits("200", 18)];
       

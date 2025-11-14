@@ -43,6 +43,7 @@ genGo: check-abigen
 
 	@# create dir
 	@mkdir -p ./contracts.go
+	@mkdir -p ./scripts
 	@curl -s -o ./scripts/enhance.py https://raw.githubusercontent.com/donutnomad/eths/main/scripts/enhance.py
 
 ifneq ($(ONLYPACK),)
