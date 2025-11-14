@@ -1,4 +1,4 @@
-0x3644e515: DOMAIN_SEPARATOR(): ERC20Permit.json, IERC20Permit.json, Token.json
+0x3644e515: DOMAIN_SEPARATOR(): BaseERC20.json, ERC20Permit.json, IERC20Permit.json, Token.json
 0xfb06b36b: GRANT_OPERATION(): AccessControl.json, AccessControlMock.json, Token.json
 0x60a4b76a: MANAGE_ROLE(): AccessControl.json, AccessControlMock.json, Token.json
 0xe9a9c850: MINT_ROLE(): Token.json
@@ -15,7 +15,7 @@
 0xdf3faf86: calculateSubscribeAmount(address,uint256): TokenSubscribe.json
 0x355274ea: cap(): Token.json
 0x313ce567: decimals(): BaseERC20.json, ERC20.json, ERC20Pausable.json, ERC20Permit.json, IERC20Metadata.json, Token.json
-0x84b0196e: eip712Domain(): AccessControl.json, AccessControlMock.json, EIP712.json, ERC20Permit.json, IERC5267.json, Token.json, TokenSubscribe.json
+0x84b0196e: eip712Domain(): AccessControl.json, AccessControlMock.json, BaseERC20.json, EIP712.json, ERC20Permit.json, IERC5267.json, Token.json, TokenSubscribe.json
 0x5492277f: exchangeRules(uint256): TokenSubscribe.json
 0xf26c159f: freezeAccount(address): Token.json
 0x64ad8d3e: getAllExchangeRules(): TokenSubscribe.json
@@ -32,20 +32,20 @@
 0x53bd48c1: isValidPermit((uint256,uint256,address,uint256,address),bytes): TokenSubscribe.json
 0x392f37e9: metadata(): Token.json
 0x40c10f19: mint(address,uint256): BaseERC20.json, IToken.json, Token.json
-0xac9650d8: multicall(bytes[]): Multicall.json, Token.json
+0xac9650d8: multicall(bytes[]): BaseERC20.json, Multicall.json, Token.json
 0x06fdde03: name(): BaseERC20.json, ERC20.json, ERC20Pausable.json, ERC20Permit.json, IERC20Metadata.json, Token.json
-0x7ecebe00: nonces(address): ERC20Permit.json, IERC20Permit.json, Nonces.json, Token.json
+0x7ecebe00: nonces(address): BaseERC20.json, ERC20Permit.json, IERC20Permit.json, Nonces.json, Token.json
 0x502e1a16: nonces(address,uint256): Token.json
-0x8da5cb5b: owner(): AccessControlMock.json, Ownable.json, Token.json, TokenSubscribe.json
-0x8456cb59: pause(): Token.json, TokenSubscribe.json
-0x5c975abb: paused(): ERC20Pausable.json, Pausable.json, Token.json, TokenSubscribe.json
-0xd505accf: permit(address,address,uint256,uint256,uint8,bytes32,bytes32): ERC20Permit.json, IERC20Permit.json, Token.json
+0x8da5cb5b: owner(): AccessControlMock.json, BaseERC20.json, Ownable.json, Token.json, TokenSubscribe.json
+0x8456cb59: pause(): BaseERC20.json, Token.json, TokenSubscribe.json
+0x5c975abb: paused(): BaseERC20.json, ERC20Pausable.json, Pausable.json, Token.json, TokenSubscribe.json
+0xd505accf: permit(address,address,uint256,uint256,uint8,bytes32,bytes32): BaseERC20.json, ERC20Permit.json, IERC20Permit.json, Token.json
 0x021e9894: protectedFunction(): AccessControlMock.json
 0x66d003ac: recipient(): TokenSubscribe.json
-0x715018a6: renounceOwnership(): AccessControlMock.json, Ownable.json, Token.json, TokenSubscribe.json
+0x715018a6: renounceOwnership(): AccessControlMock.json, BaseERC20.json, Ownable.json, Token.json, TokenSubscribe.json
 0xd547741f: revokeRole(bytes32,address): AccessControl.json, AccessControlMock.json, Token.json
 0xe0f09f78: revokeRoleBySignature(string,address,uint256,uint256,bytes,address): AccessControl.json, AccessControlMock.json, Token.json
-0xa49a1e7d: setMetadata(string): Token.json
+0xa49a1e7d: setMetadata(string): BaseERC20.json, Token.json
 0x7d47d821: subscribeWithETH((uint256,uint256,address,uint256,address),bytes): TokenSubscribe.json
 0x631e2786: subscribeWithToken((uint256,uint256,address,uint256,address),bytes): TokenSubscribe.json
 0x01ffc9a7: supportsInterface(bytes4): IERC1363.json, IERC165.json
@@ -59,9 +59,9 @@
 0x23b872dd: transferFrom(address,address,uint256): BaseERC20.json, ERC20.json, ERC20Pausable.json, ERC20Permit.json, IERC1363.json, IERC20.json, IERC20Metadata.json, Token.json
 0xc1d34b89: transferFromAndCall(address,address,uint256,bytes): IERC1363.json
 0xd8fbe994: transferFromAndCall(address,address,uint256): IERC1363.json
-0xf2fde38b: transferOwnership(address): AccessControlMock.json, Ownable.json, Token.json, TokenSubscribe.json
+0xf2fde38b: transferOwnership(address): AccessControlMock.json, BaseERC20.json, Ownable.json, Token.json, TokenSubscribe.json
 0x788649ea: unfreezeAccount(address): Token.json
-0x3f4ba83a: unpause(): Token.json, TokenSubscribe.json
+0x3f4ba83a: unpause(): BaseERC20.json, Token.json, TokenSubscribe.json
 0x669ed935: updateAuthorizedSigner(address): TokenSubscribe.json
 0x2dcb93c2: updateExchangeRules(tuple[]): TokenSubscribe.json
 0xfeec756c: updateRecipient(address): TokenSubscribe.json
