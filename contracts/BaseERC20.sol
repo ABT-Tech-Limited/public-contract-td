@@ -8,7 +8,11 @@ import {Multicall} from "@openzeppelin/contracts/utils/Multicall.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 
 contract BaseERC20 is Multicall, ERC20, ERC20Pausable, ERC20Permit, Ownable {
-    string private _metadata;
+    mapping(address => bool) private _frozenAccounts;
+    
+    event Metadata(string metadata);
+    event AccountFrozen(address indexed freezer, address[] account);
+    event AccountUnfrozen(address indexed unfreezer, address[] account);
 
     constructor(
         string memory name,
@@ -24,7 +28,19 @@ contract BaseERC20 is Multicall, ERC20, ERC20Pausable, ERC20Permit, Ownable {
     }
 
     function setMetadata(string calldata metadata_) public onlyOwner {
-        _metadata = metadata_;
+        emit Metadata(metadata_);
+    }
+
+    function freezeAccount(address[] calldata addresses) public virtual onlyOwner whenNotPaused {
+        emit AccountFrozen(_msgSender(), addresses);
+    }
+
+    function unfreezeAccount(address[] calldata addresses) public virtual onlyOwner whenNotPaused {
+        emit AccountUnfrozen(_msgSender(), addresses);
+    }
+
+    function isFrozen(address account) public view returns (bool) {
+        return _frozenAccounts[account];
     }
 
     function transferFrom(

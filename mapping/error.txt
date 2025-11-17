@@ -32,6 +32,7 @@
 0x7e273289: ERC721NonexistentToken(uint256): IERC721Errors.json
 0xb12d13eb: ETHTransferFailed(): TokenSubscribe.json
 0xd93c0665: EnforcedPause(): BaseERC20.json, ERC20Pausable.json, Pausable.json, Token.json, TokenSubscribe.json
+0x5be80fdf: ExceedsMaximum(uint256,uint256): Token.json
 0x8dfc202b: ExpectedPause(): BaseERC20.json, ERC20Pausable.json, Pausable.json, Token.json, TokenSubscribe.json
 0xf87d9271: ExpiredDeadline(): AccessControl.json, AccessControlMock.json, Token.json, TokenSubscribe.json
 0xd6bda275: FailedCall(): BaseERC20.json, Errors.json, Multicall.json, Token.json

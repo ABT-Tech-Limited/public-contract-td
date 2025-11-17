@@ -55,5 +55,5 @@ ignition/deployments/*
 !ignition/deployments/token_sgd_v1-11155111
 !ignition/deployments/token_usd_v1-11155111
 
-# gen go files  
-contracts.go/
+!artifacts/build-info
+!artifacts/contracts

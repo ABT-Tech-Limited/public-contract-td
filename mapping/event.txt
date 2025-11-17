@@ -1,9 +1,10 @@
-0x2a3de20682fb291f444b5c1469d7e0950c558ce3dadf97163687873e29bcf4ae: AccountFrozen(address,address): Token.json
-0xe19c610e04dba2019efcfb0f9455fad3af646853bb02abad2a452db1fd47c327: AccountUnfrozen(address,address): Token.json
+0x82f9844213cbddb52f5d973e032f25cc16f78021403105f158a843c27c03b772: AccountFrozen(address,address[]): BaseERC20.json, Token.json
+0x8e0af846907930e12abb2b348e565249182cc55038df9d157b919761e279156e: AccountUnfrozen(address,address[]): BaseERC20.json, Token.json
 0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925: Approval(address,address,uint256): BaseERC20.json, ERC20.json, ERC20Pausable.json, ERC20Permit.json, IERC1363.json, IERC20.json, IERC20Metadata.json, Token.json
 0x1335ab7378815b8b72bf5a5620a6db4ea69e58ce5d5985bfe37df326b8f4279b: AuthorizedSignerUpdated(address,address): TokenSubscribe.json
 0x0a6387c9ea3628b88a633bb4f3b151770f70085117a15f9bf3787cda53f13d31: EIP712DomainChanged(): AccessControl.json, AccessControlMock.json, BaseERC20.json, EIP712.json, ERC20Permit.json, IERC5267.json, Token.json, TokenSubscribe.json
 0x12205d3e9f183e988dfc5fca646e16bdb4e9cc4ba1e6252ac1507581a0e9ab59: ExchangeRulesUpdated(tuple[]): TokenSubscribe.json
+0x5173fe747f9f833408c20ff43d716a3c7f95076b22042fa160c88a1a05458dc4: Metadata(string): BaseERC20.json, Token.json
 0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0: OwnershipTransferred(address,address): AccessControlMock.json, BaseERC20.json, Ownable.json, Token.json, TokenSubscribe.json
 0x62e78cea01bee320cd4e420270b5ea74000d11b0c9f74754ebdbfc544b05a258: Paused(address): BaseERC20.json, ERC20Pausable.json, Pausable.json, Token.json, TokenSubscribe.json
 0x62e69886a5df0ba8ffcacbfc1388754e7abd9bde24b036354c561f1acd4e4593: RecipientUpdated(address,address): TokenSubscribe.json
