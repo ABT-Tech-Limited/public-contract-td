@@ -2814,7 +2814,7 @@ func (launchpadToken *LaunchpadToken) UnpackInputGrantRole(callData []byte) (rol
 	if err != nil {
 		return [32]byte{}, common.Address{}, err
 	}
-	role = abi.ConvertType(arguments[0], new([32]byte)).([32]byte)
+	role = *abi.ConvertType(arguments[0], new([32]byte)).(*[32]byte)
 	account = *abi.ConvertType(arguments[1], new(common.Address)).(*common.Address)
 	return role, account, nil
 }
@@ -2858,7 +2858,7 @@ func (launchpadToken *LaunchpadToken) UnpackInputHasRole(callData []byte) (role 
 	if err != nil {
 		return [32]byte{}, common.Address{}, err
 	}
-	role = abi.ConvertType(arguments[0], new([32]byte)).([32]byte)
+	role = *abi.ConvertType(arguments[0], new([32]byte)).(*[32]byte)
 	account = *abi.ConvertType(arguments[1], new(common.Address)).(*common.Address)
 	return role, account, nil
 }
@@ -3064,8 +3064,8 @@ func (launchpadToken *LaunchpadToken) UnpackInputPermit(callData []byte) (owner 
 	value = abi.ConvertType(arguments[2], new(big.Int)).(*big.Int)
 	deadline = abi.ConvertType(arguments[3], new(big.Int)).(*big.Int)
 	v = *abi.ConvertType(arguments[4], new(uint8)).(*uint8)
-	r = abi.ConvertType(arguments[5], new([32]byte)).([32]byte)
-	s = abi.ConvertType(arguments[6], new([32]byte)).([32]byte)
+	r = *abi.ConvertType(arguments[5], new([32]byte)).(*[32]byte)
+	s = *abi.ConvertType(arguments[6], new([32]byte)).(*[32]byte)
 	return owner, spender, value, deadline, v, r, s, nil
 }
 
@@ -3098,7 +3098,7 @@ func (launchpadToken *LaunchpadToken) UnpackInputRevokeRole(callData []byte) (ro
 	if err != nil {
 		return [32]byte{}, common.Address{}, err
 	}
-	role = abi.ConvertType(arguments[0], new([32]byte)).([32]byte)
+	role = *abi.ConvertType(arguments[0], new([32]byte)).(*[32]byte)
 	account = *abi.ConvertType(arguments[1], new(common.Address)).(*common.Address)
 	return role, account, nil
 }

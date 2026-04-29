@@ -767,7 +767,7 @@ func (accessControl *AccessControl) UnpackInputGrantRole(callData []byte) (role 
 	if err != nil {
 		return [32]byte{}, common.Address{}, err
 	}
-	role = abi.ConvertType(arguments[0], new([32]byte)).([32]byte)
+	role = *abi.ConvertType(arguments[0], new([32]byte)).(*[32]byte)
 	account = *abi.ConvertType(arguments[1], new(common.Address)).(*common.Address)
 	return role, account, nil
 }
@@ -811,7 +811,7 @@ func (accessControl *AccessControl) UnpackInputHasRole(callData []byte) (role [3
 	if err != nil {
 		return [32]byte{}, common.Address{}, err
 	}
-	role = abi.ConvertType(arguments[0], new([32]byte)).([32]byte)
+	role = *abi.ConvertType(arguments[0], new([32]byte)).(*[32]byte)
 	account = *abi.ConvertType(arguments[1], new(common.Address)).(*common.Address)
 	return role, account, nil
 }
@@ -831,7 +831,7 @@ func (accessControl *AccessControl) UnpackInputRevokeRole(callData []byte) (role
 	if err != nil {
 		return [32]byte{}, common.Address{}, err
 	}
-	role = abi.ConvertType(arguments[0], new([32]byte)).([32]byte)
+	role = *abi.ConvertType(arguments[0], new([32]byte)).(*[32]byte)
 	account = *abi.ConvertType(arguments[1], new(common.Address)).(*common.Address)
 	return role, account, nil
 }
